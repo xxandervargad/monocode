@@ -1,0 +1,29 @@
+{
+  "textAreaFits": "fix the login bug and add tests",
+  "rows": 2,
+  "frames": [
+    {
+      "seconds": 0.36,
+      "before": { "lines": ["fix the login bug and add tes"], "caret": [0, 29] },
+      "after": { "lines": ["fix the login bug and add tes"], "caret": [0, 29] }
+    },
+    {
+      "seconds": 0.52,
+      "key": "T",
+      "before": { "lines": ["fix the login bug and add test"], "caret": [0, 30] },
+      "after": { "lines": ["fix the login bug and add test"], "caret": [0, 30] }
+    },
+    {
+      "seconds": 0.52,
+      "key": "S",
+      "before": { "lines": ["fix the login bug and add tests"], "caret": [0, 31] },
+      "after": { "lines": ["fix the login bug and add", "tests"], "caret": [1, 5] }
+    },
+    {
+      "seconds": 1.04,
+      "caption": "the line is exactly as wide as the text area",
+      "before": { "lines": ["fix the login bug and add tests"], "caret": [0, 31] },
+      "after": { "lines": ["fix the login bug and add", "tests"], "caret": [1, 5] }
+    }
+  ]
+}

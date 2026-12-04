@@ -1,0 +1,99 @@
+// Renders a before/after GIF for a pull request from a scene file.
+// Usage: swift make-gif.swift scenes/<name>.json <name>.gif
+import AppKit
+import ImageIO
+import UniformTypeIdentifiers
+
+struct Pane: Decodable {
+    let lines: [String]
+    /// [row, column] of the caret, or null when the pane draws no caret.
+    let caret: [Int]?
+}
+struct Frame: Decodable {
+    let seconds: Double
+    let before: Pane
+    let after: Pane
+    let key: String?
+    let caption: String?
+}
+struct Scene: Decodable {
+    /// The text area is exactly as wide as this string. Omit for the full-width pane.
+    let textAreaFits: String?
+    let rows: Int
+    let frames: [Frame]
+}
+
+func color(_ hex: UInt32) -> NSColor {
+    NSColor(srgbRed: CGFloat((hex >> 16) & 0xff) / 255, green: CGFloat((hex >> 8) & 0xff) / 255, blue: CGFloat(hex & 0xff) / 255, alpha: 1)
+}
+let BACKGROUND = color(0x0f0f12), PANE = color(0x1c1c20), LABEL = color(0x9a9aa3), TEXT = color(0xebebeb)
+let KEY_FILL = color(0x2c2c34), KEY_BORDER = color(0x55555d)
+let WIDTH: CGFloat = 1392, MARGIN: CGFloat = 24, PANE_TOP: CGFloat = 56, PANE_SLOT: CGFloat = 684
+let FULL_TEXT_AREA: CGFloat = 604, PADDING: CGFloat = 28, LINE_HEIGHT: CGFloat = 44, CARET_WIDTH: CGFloat = 3
+let BELOW_PANE: CGFloat = 92, CAPTION_CENTER_BELOW_PANE: CGFloat = 48
+let textFont = NSFont.systemFont(ofSize: 28), labelFont = NSFont.systemFont(ofSize: 24)
+let captionFont = NSFont.systemFont(ofSize: 26), keyFont = NSFont.systemFont(ofSize: 34)
+
+func width(_ text: String, _ font: NSFont) -> CGFloat {
+    CTLineGetTypographicBounds(CTLineCreateWithAttributedString(NSAttributedString(string: text, attributes: [.font: font])), nil, nil, nil)
+}
+func draw(_ text: String, _ font: NSFont, _ fill: NSColor, x: CGFloat, centerY: CGFloat) {
+    let size = (text as NSString).size(withAttributes: [.font: font])
+    (text as NSString).draw(at: NSPoint(x: x, y: centerY - size.height / 2), withAttributes: [.font: font, .foregroundColor: fill])
+}
+
+let arguments = CommandLine.arguments
+let scene = try JSONDecoder().decode(Scene.self, from: Data(contentsOf: URL(fileURLWithPath: arguments[1])))
+let textArea = scene.textAreaFits.map { width($0, textFont) } ?? FULL_TEXT_AREA
+let paneHeight = PADDING + CGFloat(scene.rows) * LINE_HEIGHT + PADDING + 16
+let height = PANE_TOP + paneHeight + BELOW_PANE
+
+func render(_ frame: Frame) -> CGImage {
+    let bitmap = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(WIDTH), pixelsHigh: Int(height), bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
+    let context = NSGraphicsContext(bitmapImageRep: bitmap)!
+    NSGraphicsContext.current = NSGraphicsContext(cgContext: context.cgContext, flipped: true)
+    context.cgContext.translateBy(x: 0, y: height)
+    context.cgContext.scaleBy(x: 1, y: -1)
+    BACKGROUND.setFill()
+    NSRect(x: 0, y: 0, width: WIDTH, height: height).fill()
+    for (slot, (label, pane)) in [("before", frame.before), ("after", frame.after)].enumerated() {
+        let left = MARGIN + CGFloat(slot) * PANE_SLOT
+        draw(label, labelFont, LABEL, x: left, centerY: 29)
+        PANE.setFill()
+        NSRect(x: left, y: PANE_TOP, width: PADDING + textArea + PADDING, height: paneHeight).fill()
+        let textLeft = left + PADDING, firstLineTop = PANE_TOP + PADDING
+        for (row, line) in pane.lines.enumerated() {
+            draw(line, textFont, TEXT, x: textLeft, centerY: firstLineTop + (CGFloat(row) + 0.5) * LINE_HEIGHT)
+        }
+        if let caret = pane.caret {
+            let x = width(String(pane.lines[caret[0]].prefix(caret[1])), textFont)
+            // The app clips the caret to the text area, so a caret at its right edge is not drawn.
+            let visible = NSRect(x: textLeft + x, y: firstLineTop + CGFloat(caret[0]) * LINE_HEIGHT, width: CARET_WIDTH, height: LINE_HEIGHT)
+                .intersection(NSRect(x: textLeft, y: firstLineTop, width: textArea, height: paneHeight))
+            TEXT.setFill()
+            visible.fill()
+        }
+    }
+    let centerY = PANE_TOP + paneHeight + CAPTION_CENTER_BELOW_PANE
+    if let key = frame.key {
+        let keyWidth = max(70, width(key, keyFont) + 44)
+        let cap = NSBezierPath(roundedRect: NSRect(x: (WIDTH - keyWidth) / 2, y: centerY - 31, width: keyWidth, height: 62), xRadius: 10, yRadius: 10)
+        KEY_FILL.setFill()
+        cap.fill()
+        KEY_BORDER.setStroke()
+        cap.lineWidth = 2
+        cap.stroke()
+        draw(key, keyFont, .white, x: (WIDTH - width(key, keyFont)) / 2, centerY: centerY)
+    }
+    if let caption = frame.caption {
+        draw(caption, captionFont, .white, x: (WIDTH - width(caption, captionFont)) / 2, centerY: centerY)
+    }
+    return bitmap.cgImage!
+}
+
+let gif = CGImageDestinationCreateWithURL(URL(fileURLWithPath: arguments[2]) as CFURL, UTType.gif.identifier as CFString, scene.frames.count, nil)!
+CGImageDestinationSetProperties(gif, [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFLoopCount: 0]] as CFDictionary)
+for frame in scene.frames {
+    CGImageDestinationAddImage(gif, render(frame), [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFUnclampedDelayTime: frame.seconds, kCGImagePropertyGIFDelayTime: frame.seconds]] as CFDictionary)
+}
+guard CGImageDestinationFinalize(gif) else { fatalError("could not write \(arguments[2])") }
