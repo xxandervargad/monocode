@@ -28,6 +28,12 @@ const LINE_HEIGHT: f32 = 22.;
 const MIN_HEIGHT: f32 = LINE_HEIGHT * 2.;
 const MAX_HEIGHT: f32 = 140.;
 const FONT_SIZE: f32 = 14.;
+const CARET_WIDTH: Pixels = px(1.5);
+// A row that fills the field still leaves room for the caret after its last character, as
+// NSTextView's line fragment padding does.
+fn wrap_width(field_width: Pixels) -> Pixels {
+    field_width - CARET_WIDTH
+}
 actions!(
     composer,
     [
@@ -1600,7 +1606,7 @@ impl Element for InputElement {
             };
             let height = w
                 .text_system()
-                .shape_text(text.clone(), font_size, &[run], width, None)
+                .shape_text(text.clone(), font_size, &[run], width.map(wrap_width), None)
                 .map(|lines| {
                     lines
                         .iter()
@@ -1720,7 +1726,7 @@ impl Element for InputElement {
                 text,
                 px(i.font_size),
                 &runs,
-                (!i.single_line).then_some(bounds.size.width),
+                (!i.single_line).then(|| wrap_width(bounds.size.width)),
                 None,
             )
             .unwrap_or_default()
@@ -1909,7 +1915,7 @@ impl Element for InputElement {
                             .position_for_index(cursor - base, line_height)
                             .unwrap_or_default();
                         w.paint_quad(fill(
-                            Bounds::new(point(x + p.x, y + p.y), size(px(1.5), line_height)),
+                            Bounds::new(point(x + p.x, y + p.y), size(CARET_WIDTH, line_height)),
                             crate::theme::content(1.),
                         ));
                     }
@@ -2352,6 +2358,36 @@ mod native_input_tests {
                     );
                     i.end_drag();
                     assert_eq!(i.selection, expected, "{at} {across}");
+                })
+                .unwrap();
+        }
+    }
+    #[gpui::test]
+    fn the_caret_after_a_row_that_fills_the_textarea_stays_inside_it(cx: &mut TestAppContext) {
+        let window = field(cx, false);
+        // Sweeping the font size sweeps how much of the width the last character leaves free.
+        for tenths in 100..200 {
+            window
+                .update(cx, |i, _, _| i.font_size = tenths as f32 / 10.)
+                .unwrap();
+            replace(window, &"a".repeat(200), cx);
+            let first_row_len = window
+                .update(cx, |i, _, _| {
+                    (1..200).find(|at| i.position(*at).y > px(0.)).unwrap() - 1
+                })
+                .unwrap();
+            replace(window, &"a".repeat(first_row_len), cx);
+            window
+                .update(cx, |i, _, _| {
+                    let caret = i.position(i.cursor());
+                    assert_eq!(caret.y, px(0.), "font size {}", i.font_size);
+                    assert!(
+                        caret.x + CARET_WIDTH <= i.bounds.unwrap().size.width,
+                        "font size {}: caret at {:?} in a {:?} wide textarea",
+                        i.font_size,
+                        caret.x,
+                        i.bounds.unwrap().size.width
+                    );
                 })
                 .unwrap();
         }
