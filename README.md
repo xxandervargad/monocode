@@ -8,7 +8,7 @@ Before/after GIFs embedded in pull requests to [hardbeat920/monocode](https://gi
 swift make-gif.swift scenes/<name>.json <name>.gif
 ```
 
-A scene is a list of frames. Each frame gives the text and caret of the `before` and `after` panes, how long it shows, and either a `key` (drawn as a keycap) or a `caption`. `scenes/caret.json` is a complete example. Set `textAreaFits` when the width of the text area matters to the bug.
+A scene is a list of frames. Each frame gives the text and caret of the `before` and `after` panes, how long it shows, and either a `key` (drawn as a keycap) or a `caption`. `scenes/caret.json` is a complete example. Set `textAreaFits` when the width of the text area matters to the bug. A pane's caret is either `caret: [row, column]` or `caretHeldAtEdgeOfRow`, for a caret the app holds at the right edge after spaces that hang past it.
 
 Timing used so far: 0.36s for the opening frame, 0.52s per step, 1.04s for the last frame.
 

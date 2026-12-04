@@ -1,0 +1,91 @@
+{
+  "textAreaFits": "fix the login bug and add testsi",
+  "rows": 2,
+  "frames": [
+    {
+      "seconds": 0.36,
+      "before": {
+        "lines": [
+          "fix the login bug and add tests"
+        ],
+        "caret": [
+          0,
+          31
+        ]
+      },
+      "after": {
+        "lines": [
+          "fix the login bug and add tests"
+        ],
+        "caret": [
+          0,
+          31
+        ]
+      }
+    },
+    {
+      "seconds": 0.52,
+      "key": "space",
+      "before": {
+        "lines": [
+          "fix the login bug and add",
+          "tests "
+        ],
+        "caret": [
+          1,
+          6
+        ]
+      },
+      "after": {
+        "lines": [
+          "fix the login bug and add tests "
+        ],
+        "caretHeldAtEdgeOfRow": 0
+      }
+    },
+    {
+      "seconds": 0.52,
+      "key": "space",
+      "before": {
+        "lines": [
+          "fix the login bug and add",
+          "tests  "
+        ],
+        "caret": [
+          1,
+          7
+        ]
+      },
+      "after": {
+        "lines": [
+          "fix the login bug and add tests  "
+        ],
+        "caretHeldAtEdgeOfRow": 0
+      }
+    },
+    {
+      "seconds": 1.04,
+      "key": "N",
+      "before": {
+        "lines": [
+          "fix the login bug and add",
+          "tests  n"
+        ],
+        "caret": [
+          1,
+          8
+        ]
+      },
+      "after": {
+        "lines": [
+          "fix the login bug and add tests  ",
+          "n"
+        ],
+        "caret": [
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

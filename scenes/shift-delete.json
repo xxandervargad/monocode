@@ -1,0 +1,114 @@
+{
+  "rows": 2,
+  "frames": [
+    {
+      "seconds": 0.36,
+      "before": {
+        "lines": [
+          "fix the login bug"
+        ],
+        "caret": [
+          0,
+          17
+        ]
+      },
+      "after": {
+        "lines": [
+          "fix the login bug"
+        ],
+        "caret": [
+          0,
+          17
+        ]
+      }
+    },
+    {
+      "seconds": 0.52,
+      "key": "⇧⌫",
+      "before": {
+        "lines": [
+          "fix the login bug"
+        ],
+        "caret": [
+          0,
+          17
+        ]
+      },
+      "after": {
+        "lines": [
+          "fix the login bu"
+        ],
+        "caret": [
+          0,
+          16
+        ]
+      }
+    },
+    {
+      "seconds": 0.52,
+      "key": "⌃⌫",
+      "before": {
+        "lines": [
+          "fix the login bug"
+        ],
+        "caret": [
+          0,
+          17
+        ]
+      },
+      "after": {
+        "lines": [
+          "fix the login b"
+        ],
+        "caret": [
+          0,
+          15
+        ]
+      }
+    },
+    {
+      "seconds": 0.52,
+      "key": "⌥⇧⌫",
+      "before": {
+        "lines": [
+          "fix the login bug"
+        ],
+        "caret": [
+          0,
+          17
+        ]
+      },
+      "after": {
+        "lines": [
+          "fix the login "
+        ],
+        "caret": [
+          0,
+          14
+        ]
+      }
+    },
+    {
+      "seconds": 1.04,
+      "key": "⌘⇧⌫",
+      "before": {
+        "lines": [
+          "fix the login bug"
+        ],
+        "caret": [
+          0,
+          17
+        ]
+      },
+      "after": {
+        "lines": [
+          ""
+        ],
+        "caret": [
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

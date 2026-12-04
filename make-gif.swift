@@ -8,6 +8,8 @@ struct Pane: Decodable {
     let lines: [String]
     /// [row, column] of the caret, or null when the pane draws no caret.
     let caret: [Int]?
+    /// The row whose caret is held at the right edge of the text area, after spaces that hang past it.
+    let caretHeldAtEdgeOfRow: Int?
 }
 struct Frame: Decodable {
     let seconds: Double
@@ -72,6 +74,10 @@ func render(_ frame: Frame) -> CGImage {
                 .intersection(NSRect(x: textLeft, y: firstLineTop, width: textArea, height: paneHeight))
             TEXT.setFill()
             visible.fill()
+        }
+        if let row = pane.caretHeldAtEdgeOfRow {
+            TEXT.setFill()
+            NSRect(x: textLeft + textArea - CARET_WIDTH, y: firstLineTop + CGFloat(row) * LINE_HEIGHT, width: CARET_WIDTH, height: LINE_HEIGHT).fill()
         }
     }
     let centerY = PANE_TOP + paneHeight + CAPTION_CENTER_BELOW_PANE
