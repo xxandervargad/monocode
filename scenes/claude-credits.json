@@ -1,0 +1,17 @@
+{
+  "rows": 1,
+  "frames": [
+    {
+      "seconds": 1.56,
+      "caption": "Claude footer, usage credits on (what Fable bills against)",
+      "before": { "lines": ["15% 3h 32m · 11% 1d 3h"] },
+      "after": { "lines": ["15% 3h 32m · 11% 1d 3h · $12.50"] }
+    },
+    {
+      "seconds": 1.56,
+      "caption": "Claude footer, usage credits turned off for the account",
+      "before": { "lines": ["15% 3h 32m · 11% 1d 3h"] },
+      "after": { "lines": ["15% 3h 32m · 11% 1d 3h · credits off"] }
+    }
+  ]
+}
