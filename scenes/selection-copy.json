@@ -1,0 +1,172 @@
+{
+  "rows": 5,
+  "frames": [
+    {
+      "seconds": 0.52,
+      "before": {
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "Run cargo test before you push."
+        ],
+        "caret": null,
+        "selected": [
+          4,
+          4,
+          14
+        ],
+        "menu": {
+          "at": [
+            0,
+            0
+          ],
+          "items": [
+            "Copy",
+            "Add to chat",
+            "Add to notes"
+          ]
+        }
+      },
+      "after": {
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "Run cargo test before you push."
+        ],
+        "caret": null,
+        "selected": [
+          4,
+          4,
+          14
+        ],
+        "menu": {
+          "at": [
+            0,
+            0
+          ],
+          "items": [
+            "Copy",
+            "Add to chat",
+            "Add to notes"
+          ]
+        }
+      }
+    },
+    {
+      "seconds": 1.5,
+      "caption": "click Copy",
+      "before": {
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "Run cargo test before you push."
+        ],
+        "caret": null,
+        "selected": [
+          4,
+          4,
+          14
+        ],
+        "menu": {
+          "at": [
+            0,
+            0
+          ],
+          "items": [
+            "Copy",
+            "Add to chat",
+            "Add to notes"
+          ]
+        }
+      },
+      "after": {
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "Run cargo test before you push."
+        ],
+        "caret": null,
+        "selected": [
+          4,
+          4,
+          14
+        ],
+        "menu": {
+          "at": [
+            0,
+            0
+          ],
+          "items": [
+            "✓ Copied",
+            "Add to chat",
+            "Add to notes"
+          ]
+        }
+      }
+    },
+    {
+      "seconds": 0.52,
+      "caption": "1.5 seconds later",
+      "before": {
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "Run cargo test before you push."
+        ],
+        "caret": null,
+        "selected": [
+          4,
+          4,
+          14
+        ],
+        "menu": {
+          "at": [
+            0,
+            0
+          ],
+          "items": [
+            "Copy",
+            "Add to chat",
+            "Add to notes"
+          ]
+        }
+      },
+      "after": {
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "Run cargo test before you push."
+        ],
+        "caret": null,
+        "selected": [
+          4,
+          4,
+          14
+        ],
+        "menu": {
+          "at": [
+            0,
+            0
+          ],
+          "items": [
+            "Copy",
+            "Add to chat",
+            "Add to notes"
+          ]
+        }
+      }
+    }
+  ]
+}

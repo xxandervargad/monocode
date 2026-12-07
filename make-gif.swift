@@ -12,6 +12,14 @@ struct Pane: Decodable {
     let caretHeldAtEdgeOfRow: Int?
     /// [row, column, length] of each stretch the app draws in its monospace font.
     let monospace: [[Int]]?
+    /// [row, startColumn, endColumn] of the selected text, or null when nothing is selected.
+    let selected: [Int]?
+    let menu: Menu?
+}
+struct Menu: Decodable {
+    /// [row, column] of the menu's top left corner.
+    let at: [Int]
+    let items: [String]
 }
 struct Frame: Decodable {
     let seconds: Double
@@ -31,7 +39,8 @@ func color(_ hex: UInt32) -> NSColor {
     NSColor(srgbRed: CGFloat((hex >> 16) & 0xff) / 255, green: CGFloat((hex >> 8) & 0xff) / 255, blue: CGFloat(hex & 0xff) / 255, alpha: 1)
 }
 let BACKGROUND = color(0x0f0f12), PANE = color(0x1c1c20), LABEL = color(0x9a9aa3), TEXT = color(0xebebeb)
-let KEY_FILL = color(0x2c2c34), KEY_BORDER = color(0x55555d)
+let KEY_FILL = color(0x2c2c34), KEY_BORDER = color(0x55555d), SELECTION = color(0x2f4a7a)
+let MENU_PADDING: CGFloat = 6, MENU_ITEM_INSET: CGFloat = 18
 let WIDTH: CGFloat = 1392, MARGIN: CGFloat = 24, PANE_TOP: CGFloat = 56, PANE_SLOT: CGFloat = 684
 let FULL_TEXT_AREA: CGFloat = 604, PADDING: CGFloat = 28, LINE_HEIGHT: CGFloat = 44, CARET_WIDTH: CGFloat = 3
 let BELOW_PANE: CGFloat = 92, CAPTION_CENTER_BELOW_PANE: CGFloat = 48
@@ -67,6 +76,12 @@ func render(_ frame: Frame) -> CGImage {
         PANE.setFill()
         NSRect(x: left, y: PANE_TOP, width: PADDING + textArea + PADDING, height: paneHeight).fill()
         let textLeft = left + PADDING, firstLineTop = PANE_TOP + PADDING
+        if let selected = pane.selected {
+            let line = pane.lines[selected[0]]
+            let start = width(String(line.prefix(selected[1])), textFont), end = width(String(line.prefix(selected[2])), textFont)
+            SELECTION.setFill()
+            NSRect(x: textLeft + start, y: firstLineTop + CGFloat(selected[0]) * LINE_HEIGHT, width: end - start, height: LINE_HEIGHT).fill()
+        }
         for (row, line) in pane.lines.enumerated() {
             let styled = NSMutableAttributedString(string: line, attributes: [.font: textFont, .foregroundColor: TEXT])
             for stretch in pane.monospace ?? [] where stretch[0] == row {
@@ -85,6 +100,20 @@ func render(_ frame: Frame) -> CGImage {
         if let row = pane.caretHeldAtEdgeOfRow {
             TEXT.setFill()
             NSRect(x: textLeft + textArea - CARET_WIDTH, y: firstLineTop + CGFloat(row) * LINE_HEIGHT, width: CARET_WIDTH, height: LINE_HEIGHT).fill()
+        }
+        if let menu = pane.menu {
+            let menuLeft = textLeft + width(String(pane.lines[menu.at[0]].prefix(menu.at[1])), textFont)
+            let menuTop = firstLineTop + CGFloat(menu.at[0]) * LINE_HEIGHT
+            let menuWidth = MENU_PADDING * 2 + MENU_ITEM_INSET * 2 + (menu.items.map { width($0, labelFont) }.max() ?? 0)
+            let panel = NSBezierPath(roundedRect: NSRect(x: menuLeft, y: menuTop, width: menuWidth, height: MENU_PADDING * 2 + CGFloat(menu.items.count) * LINE_HEIGHT), xRadius: 12, yRadius: 12)
+            KEY_FILL.setFill()
+            panel.fill()
+            KEY_BORDER.setStroke()
+            panel.lineWidth = 2
+            panel.stroke()
+            for (index, item) in menu.items.enumerated() {
+                draw(item, labelFont, TEXT, x: menuLeft + MENU_PADDING + MENU_ITEM_INSET, centerY: menuTop + MENU_PADDING + (CGFloat(index) + 0.5) * LINE_HEIGHT)
+            }
         }
     }
     let centerY = PANE_TOP + paneHeight + CAPTION_CENTER_BELOW_PANE
