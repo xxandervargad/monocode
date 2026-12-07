@@ -1,0 +1,129 @@
+{
+  "rows": 5,
+  "frames": [
+    {
+      "seconds": 0.52,
+      "before": {
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "Run cargo test before you push."
+        ],
+        "caret": null,
+        "monospace": [
+          [
+            4,
+            4,
+            10
+          ]
+        ]
+      },
+      "after": {
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "Run cargo test before you push."
+        ],
+        "caret": null,
+        "monospace": [
+          [
+            4,
+            4,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "seconds": 1.5,
+      "caption": "pointer over cargo test",
+      "before": {
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "Run cargo test before you push."
+        ],
+        "caret": null,
+        "monospace": [
+          [
+            4,
+            4,
+            10
+          ]
+        ]
+      },
+      "after": {
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "Run cargo test before you push."
+        ],
+        "caret": null,
+        "monospace": [
+          [
+            4,
+            4,
+            10
+          ]
+        ],
+        "menu": {
+          "at": [
+            0,
+            4
+          ],
+          "items": [
+            "Copy",
+            "Add to chat",
+            "Add to notes"
+          ]
+        }
+      }
+    },
+    {
+      "seconds": 0.52,
+      "caption": "pointer moves away",
+      "before": {
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "Run cargo test before you push."
+        ],
+        "caret": null,
+        "monospace": [
+          [
+            4,
+            4,
+            10
+          ]
+        ]
+      },
+      "after": {
+        "lines": [
+          "",
+          "",
+          "",
+          "",
+          "Run cargo test before you push."
+        ],
+        "caret": null,
+        "monospace": [
+          [
+            4,
+            4,
+            10
+          ]
+        ]
+      }
+    }
+  ]
+}
