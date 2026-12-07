@@ -10,6 +10,8 @@ struct Pane: Decodable {
     let caret: [Int]?
     /// The row whose caret is held at the right edge of the text area, after spaces that hang past it.
     let caretHeldAtEdgeOfRow: Int?
+    /// [row, column, length] of each stretch the app draws in its monospace font.
+    let monospace: [[Int]]?
 }
 struct Frame: Decodable {
     let seconds: Double
@@ -35,6 +37,7 @@ let FULL_TEXT_AREA: CGFloat = 604, PADDING: CGFloat = 28, LINE_HEIGHT: CGFloat =
 let BELOW_PANE: CGFloat = 92, CAPTION_CENTER_BELOW_PANE: CGFloat = 48
 let textFont = NSFont.systemFont(ofSize: 28), labelFont = NSFont.systemFont(ofSize: 24)
 let captionFont = NSFont.systemFont(ofSize: 26), keyFont = NSFont.systemFont(ofSize: 34)
+let monospaceFont = NSFont(name: "Menlo", size: 26)!
 
 func width(_ text: String, _ font: NSFont) -> CGFloat {
     CTLineGetTypographicBounds(CTLineCreateWithAttributedString(NSAttributedString(string: text, attributes: [.font: font])), nil, nil, nil)
@@ -65,7 +68,11 @@ func render(_ frame: Frame) -> CGImage {
         NSRect(x: left, y: PANE_TOP, width: PADDING + textArea + PADDING, height: paneHeight).fill()
         let textLeft = left + PADDING, firstLineTop = PANE_TOP + PADDING
         for (row, line) in pane.lines.enumerated() {
-            draw(line, textFont, TEXT, x: textLeft, centerY: firstLineTop + (CGFloat(row) + 0.5) * LINE_HEIGHT)
+            let styled = NSMutableAttributedString(string: line, attributes: [.font: textFont, .foregroundColor: TEXT])
+            for stretch in pane.monospace ?? [] where stretch[0] == row {
+                styled.addAttribute(.font, value: monospaceFont, range: NSRange(location: stretch[1], length: stretch[2]))
+            }
+            styled.draw(at: NSPoint(x: textLeft, y: firstLineTop + (CGFloat(row) + 0.5) * LINE_HEIGHT - styled.size().height / 2))
         }
         if let caret = pane.caret {
             let x = width(String(pane.lines[caret[0]].prefix(caret[1])), textFont)
