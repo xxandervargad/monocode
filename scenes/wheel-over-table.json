@@ -1,0 +1,317 @@
+{
+  "rows": 6,
+  "frames": [
+    {
+      "seconds": 0.36,
+      "caption": "mouse wheel down over a wide table",
+      "before": {
+        "lines": [
+          "Here is the rollout status per region:",
+          "| id | name    | status | owner | re",
+          "|----|---------|--------|-------|---",
+          "| 1  | alpha   | open   | ann   | us",
+          "| 2  | bravo   | closed | bob   | us",
+          "| 3  | charlie | open   | cat   | eu"
+        ],
+        "monospace": [
+          [
+            1,
+            0,
+            36
+          ],
+          [
+            2,
+            0,
+            36
+          ],
+          [
+            3,
+            0,
+            36
+          ],
+          [
+            4,
+            0,
+            36
+          ],
+          [
+            5,
+            0,
+            36
+          ]
+        ]
+      },
+      "after": {
+        "lines": [
+          "Here is the rollout status per region:",
+          "| id | name    | status | owner | re",
+          "|----|---------|--------|-------|---",
+          "| 1  | alpha   | open   | ann   | us",
+          "| 2  | bravo   | closed | bob   | us",
+          "| 3  | charlie | open   | cat   | eu"
+        ],
+        "monospace": [
+          [
+            1,
+            0,
+            36
+          ],
+          [
+            2,
+            0,
+            36
+          ],
+          [
+            3,
+            0,
+            36
+          ],
+          [
+            4,
+            0,
+            36
+          ],
+          [
+            5,
+            0,
+            36
+          ]
+        ]
+      }
+    },
+    {
+      "seconds": 0.52,
+      "key": "wheel \u2193",
+      "before": {
+        "lines": [
+          "name    | status | owner | region   ",
+          "--------|--------|-------|----------",
+          "alpha   | open   | ann   | us-east  ",
+          "bravo   | closed | bob   | us-west  ",
+          "charlie | open   | cat   | eu-west  ",
+          "delta   | open   | dan   | eu-centra"
+        ],
+        "monospace": [
+          [
+            0,
+            0,
+            36
+          ],
+          [
+            1,
+            0,
+            36
+          ],
+          [
+            2,
+            0,
+            36
+          ],
+          [
+            3,
+            0,
+            36
+          ],
+          [
+            4,
+            0,
+            36
+          ],
+          [
+            5,
+            0,
+            36
+          ]
+        ]
+      },
+      "after": {
+        "lines": [
+          "| id | name    | status | owner | re",
+          "|----|---------|--------|-------|---",
+          "| 1  | alpha   | open   | ann   | us",
+          "| 2  | bravo   | closed | bob   | us",
+          "| 3  | charlie | open   | cat   | eu",
+          "| 4  | delta   | open   | dan   | eu"
+        ],
+        "monospace": [
+          [
+            0,
+            0,
+            36
+          ],
+          [
+            1,
+            0,
+            36
+          ],
+          [
+            2,
+            0,
+            36
+          ],
+          [
+            3,
+            0,
+            36
+          ],
+          [
+            4,
+            0,
+            36
+          ],
+          [
+            5,
+            0,
+            36
+          ]
+        ]
+      }
+    },
+    {
+      "seconds": 0.52,
+      "key": "wheel \u2193",
+      "before": {
+        "lines": [
+          "-|--------|-------|------------|----",
+          " | open   | ann   | us-east    | 202",
+          " | closed | bob   | us-west    | 202",
+          " | open   | cat   | eu-west    | 202",
+          " | open   | dan   | eu-central | 202",
+          "Two regions are still pending review."
+        ],
+        "monospace": [
+          [
+            0,
+            0,
+            36
+          ],
+          [
+            1,
+            0,
+            36
+          ],
+          [
+            2,
+            0,
+            36
+          ],
+          [
+            3,
+            0,
+            36
+          ],
+          [
+            4,
+            0,
+            36
+          ]
+        ]
+      },
+      "after": {
+        "lines": [
+          "|----|---------|--------|-------|---",
+          "| 1  | alpha   | open   | ann   | us",
+          "| 2  | bravo   | closed | bob   | us",
+          "| 3  | charlie | open   | cat   | eu",
+          "| 4  | delta   | open   | dan   | eu",
+          "Two regions are still pending review."
+        ],
+        "monospace": [
+          [
+            0,
+            0,
+            36
+          ],
+          [
+            1,
+            0,
+            36
+          ],
+          [
+            2,
+            0,
+            36
+          ],
+          [
+            3,
+            0,
+            36
+          ],
+          [
+            4,
+            0,
+            36
+          ]
+        ]
+      }
+    },
+    {
+      "seconds": 1.04,
+      "key": "wheel \u2193",
+      "before": {
+        "lines": [
+          "   | ann   | us-east    | 2026-01-01",
+          "ed | bob   | us-west    | 2026-01-02",
+          "   | cat   | eu-west    | 2026-01-03",
+          "   | dan   | eu-central | 2026-01-04",
+          "Two regions are still pending review.",
+          "I'll check back after the deploy."
+        ],
+        "monospace": [
+          [
+            0,
+            0,
+            36
+          ],
+          [
+            1,
+            0,
+            36
+          ],
+          [
+            2,
+            0,
+            36
+          ],
+          [
+            3,
+            0,
+            36
+          ]
+        ]
+      },
+      "after": {
+        "lines": [
+          "| 1  | alpha   | open   | ann   | us",
+          "| 2  | bravo   | closed | bob   | us",
+          "| 3  | charlie | open   | cat   | eu",
+          "| 4  | delta   | open   | dan   | eu",
+          "Two regions are still pending review.",
+          "I'll check back after the deploy."
+        ],
+        "monospace": [
+          [
+            0,
+            0,
+            36
+          ],
+          [
+            1,
+            0,
+            36
+          ],
+          [
+            2,
+            0,
+            36
+          ],
+          [
+            3,
+            0,
+            36
+          ]
+        ]
+      }
+    }
+  ]
+}
