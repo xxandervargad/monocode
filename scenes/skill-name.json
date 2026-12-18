@@ -1,0 +1,19 @@
+{
+  "rows": 4,
+  "frames": [
+    {
+      "seconds": 2.5,
+      "caption": "a turn that loads two skills",
+      "before": {
+        "lines": ["Read hive's API client", "Skill", "Skill", "Read the RAPTOR trap map"],
+        "dim": [[1, 0, 5], [2, 0, 5]]
+      },
+      "after": {
+        "lines": ["Read hive's API client", "Skill   intentional-ui", "Skill   xander-state", "Read the RAPTOR trap map"],
+        "dim": [[1, 0, 5], [2, 0, 5]],
+        "monospace": [[1, 6, 16], [2, 6, 14]],
+        "chips": [{"at": [1, 6, 16], "symbol": "sparkles"}, {"at": [2, 6, 14], "symbol": "sparkles"}]
+      }
+    }
+  ]
+}

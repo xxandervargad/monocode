@@ -15,6 +15,15 @@ struct Pane: Decodable {
     /// [row, startColumn, endColumn] of the selected text, or null when nothing is selected.
     let selected: [Int]?
     let menu: Menu?
+    /// [row, column, length] of each stretch the app draws in its dimmed label colour.
+    let dim: [[Int]]?
+    let chips: [Chip]?
+}
+/// A rounded tinted box the app draws behind a stretch, led by an SF Symbol in its leading spaces.
+struct Chip: Decodable {
+    /// [row, column, length]
+    let at: [Int]
+    let symbol: String
 }
 struct Menu: Decodable {
     /// [row, column] of the menu's top left corner.
@@ -39,6 +48,7 @@ func color(_ hex: UInt32) -> NSColor {
     NSColor(srgbRed: CGFloat((hex >> 16) & 0xff) / 255, green: CGFloat((hex >> 8) & 0xff) / 255, blue: CGFloat(hex & 0xff) / 255, alpha: 1)
 }
 let BACKGROUND = color(0x0f0f12), PANE = color(0x1c1c20), LABEL = color(0x9a9aa3), TEXT = color(0xebebeb)
+let DIM = color(0x85858b), CHIP = color(0x2b2b30)
 let KEY_FILL = color(0x2c2c34), KEY_BORDER = color(0x55555d), SELECTION = color(0x2f4a7a)
 let MENU_PADDING: CGFloat = 6, MENU_ITEM_INSET: CGFloat = 18
 let WIDTH: CGFloat = 1392, MARGIN: CGFloat = 24, PANE_TOP: CGFloat = 56, PANE_SLOT: CGFloat = 684
@@ -82,10 +92,25 @@ func render(_ frame: Frame) -> CGImage {
             SELECTION.setFill()
             NSRect(x: textLeft + start, y: firstLineTop + CGFloat(selected[0]) * LINE_HEIGHT, width: end - start, height: LINE_HEIGHT).fill()
         }
+        for chip in pane.chips ?? [] {
+            let line = pane.lines[chip.at[0]]
+            let start = width(String(line.prefix(chip.at[1])), textFont)
+            let end = width(String(line.prefix(chip.at[1] + chip.at[2])), monospaceFont) - width(String(line.prefix(chip.at[1])), monospaceFont) + start
+            let top = firstLineTop + CGFloat(chip.at[0]) * LINE_HEIGHT
+            CHIP.setFill()
+            NSBezierPath(roundedRect: NSRect(x: textLeft + start, y: top + 4, width: end - start + 8, height: LINE_HEIGHT - 8), xRadius: 8, yRadius: 8).fill()
+            let symbol = NSImage(systemSymbolName: chip.symbol, accessibilityDescription: nil)!
+                .withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: 22, weight: .regular).applying(.init(paletteColors: [DIM])))!
+            let side: CGFloat = 24
+            symbol.draw(in: NSRect(x: textLeft + start + 4, y: top + (LINE_HEIGHT - side) / 2, width: side, height: side))
+        }
         for (row, line) in pane.lines.enumerated() {
             let styled = NSMutableAttributedString(string: line, attributes: [.font: textFont, .foregroundColor: TEXT])
             for stretch in pane.monospace ?? [] where stretch[0] == row {
                 styled.addAttribute(.font, value: monospaceFont, range: NSRange(location: stretch[1], length: stretch[2]))
+            }
+            for stretch in pane.dim ?? [] where stretch[0] == row {
+                styled.addAttribute(.foregroundColor, value: DIM, range: NSRange(location: stretch[1], length: stretch[2]))
             }
             styled.draw(at: NSPoint(x: textLeft, y: firstLineTop + (CGFloat(row) + 0.5) * LINE_HEIGHT - styled.size().height / 2))
         }
